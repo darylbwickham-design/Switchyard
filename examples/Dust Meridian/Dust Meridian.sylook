@@ -1,0 +1,17 @@
+SYLOOK 2
+style desert
+ambient 110
+saturation 114
+rain 0
+fog 56
+lamp_glow 24
+tint FFF3E0
+shadows 482939
+soil C79B6A
+grass A48549
+road 816B5E
+concrete B39F82
+water 488F91
+haze ECA865
+lamp FFCA7A
+end

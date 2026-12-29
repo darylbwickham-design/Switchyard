@@ -1,0 +1,13 @@
+SWITCHYARD-RULES 1
+player 1
+signal 2 1
+counter 7 0 20
+rule 1 10 0 10 "Accumulate charge"
+  if clock ge 10
+  do add 7 1
+end
+rule 2 20 0 0 "Depart when the interval gate opens"
+  when external sample.interval.every 20 3
+  when external sample.interval.gated 2 7 3
+  do finish 1
+end

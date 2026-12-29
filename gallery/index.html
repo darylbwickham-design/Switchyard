@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Switchyard · Game and Studio gallery</title>
+<style>
+  :root {
+    --paper:#edf5f4;
+    --muted:#adc0c4;
+    --mint:#67dfc7;
+    --amber:#ffc778;
+    --base:#0a1219;
+    --ink:#11202a;
+    --line:#30454e;
+    --mono:"Cascadia Mono",Consolas,"Courier New",monospace;
+    --gutter:clamp(16px,4.5vw,80px);
+    font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+    color:var(--paper);
+    background:var(--base);
+  }
+  * {box-sizing:border-box}
+  [hidden] {display:none!important}
+  body,h1,h2,p {margin:0}
+  body {background:radial-gradient(ellipse 68% 520px at 48% 0,#152833 0,transparent 100%)}
+  body.modal {overflow:hidden}
+  a {color:inherit;text-decoration:none}
+  button {cursor:pointer;color:inherit;background:transparent;border:0;font:inherit;padding:0}
+  button:disabled {opacity:.38;cursor:default}
+  button,a {touch-action:manipulation}
+  button:focus-visible,a:focus-visible,[tabindex]:focus-visible {outline:3px solid var(--amber);outline-offset:4px}
+  button,a,img {-webkit-tap-highlight-color:transparent}
+  svg {width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .icons {position:absolute;width:0;height:0;overflow:hidden}
+  .eyebrow {font:600 .77rem/1.4 var(--mono);letter-spacing:.115em;text-transform:uppercase}
+  .page {max-width:1670px;margin:auto;padding-inline:var(--gutter)}
+  .masthead,.brand,.directory,.source,.rail,.footer,.tools,.label,.controls,.expand,.ribbon {
+    display:flex;align-items:center;
+  }
+  .masthead {gap:1rem;border-bottom:1px solid var(--line);min-height:82px}
+  .brand {gap:12px;font-size:1.58rem;font-weight:740;letter-spacing:-.05em}
+  .mark {width:31px;height:34px;fill:var(--mint);stroke:none}
+  .section {margin-left:.25rem;padding:.2rem 0 .2rem 1.2rem;border-left:1px solid #42545d;color:var(--muted)}
+  .directory {margin-left:auto;gap:.7rem;color:var(--mint);font-weight:600;font-size:.9rem;min-height:44px}
+  .directory:hover {color:white}
+  #filters {display:flex;flex-wrap:wrap;gap:5px;margin:clamp(16px,2.1vw,34px) 0}
+  #filters button {
+    font-size:.91rem;line-height:1.25;font-weight:540;padding:10px 14px;min-height:42px;
+    border:1px solid transparent;border-radius:4px;color:#c5d5db;white-space:nowrap;
+  }
+  #filters button span {font:normal .78rem var(--mono);margin-left:.65em;color:var(--muted)}
+  #filters button:is(:hover,:focus-visible) {border-color:#44636e;background:#142934}
+  #filters button[aria-pressed="true"] {background:#153937;border-color:#33756a;color:#9ff7df}
+  #filters button[aria-pressed="true"] span {color:inherit}
+  #feature {
+    display:grid;grid-template-columns:minmax(0,2.32fr) minmax(292px,1fr);
+    background:var(--ink);border:1px solid var(--line);
+  }
+  #feature .print {display:block;align-self:center;position:relative;cursor:zoom-in}
+  .print img,.thumb img {display:block;width:100%;aspect-ratio:8/5;height:auto;object-fit:contain;background:#0c161c}
+  .copy {
+    display:flex;flex-direction:column;align-items:flex-start;
+    padding:clamp(24px,2.7vw,48px);gap:clamp(16px,1.6vw,27px);
+    border-left:1px solid var(--line);position:relative;isolation:isolate;
+  }
+  .copy::before {
+    content:"";position:absolute;inset:0 0 0 0;z-index:-1;pointer-events:none;
+    background:repeating-linear-gradient(27deg,transparent 0 37px,#35536236 37px 38px),
+               repeating-linear-gradient(-27deg,transparent 0 37px,#35536236 37px 38px);
+    mask-image:linear-gradient(212deg,black -20%,transparent 46%);
+  }
+  .label {gap:.72rem;color:var(--mint)}
+  .label::before {content:"";width:.5rem;height:.5rem;transform:rotate(45deg);background:currentColor;flex:none}
+  .caption {margin:auto 0}
+  h2#feature-title {font-size:clamp(2.15rem,3.65vw,4.4rem);line-height:1.03;letter-spacing:-.055em;
+    font-weight:680;overflow-wrap:anywhere;text-wrap:balance}
+  #feature-text {color:#ccdadc;max-width:32ch;margin-top:1.1rem;font-size:clamp(1rem,1.17vw,1.17rem);line-height:1.58}
+  .expand {
+    gap:1rem;background:var(--mint);color:#09221e;font-size:.94rem;
+    font-weight:700;padding:12px 19px;min-height:46px;border-radius:3px;margin-top:clamp(18px,2vw,32px);
+  }
+  .expand:hover {background:#9bf8dd}
+  .rail {justify-content:space-between;gap:1rem;width:100%;border-top:1px solid var(--line);padding-top:1rem}
+  .counter {white-space:nowrap;color:var(--muted);font:1rem var(--mono)}
+  .controls,.tools {gap:.5rem}
+  .square,.tool {
+    display:inline-grid;place-items:center;min-height:44px;min-width:44px;border:1px solid #415860;
+    background:#142731;border-radius:3px;
+  }
+  .square:hover:enabled,.tool:hover {color:var(--mint);border-color:var(--mint)}
+  .tool {padding:0 .9rem;font-weight:550;font-size:.9rem;white-space:nowrap}
+  .source {justify-content:space-between;gap:1.5rem;margin-top:1rem;color:var(--muted);line-height:1.6;font-size:.91rem}
+  .source .eyebrow {white-space:nowrap;color:#90a9b4;letter-spacing:.07em}
+  .ribbon {gap:1rem;padding:clamp(36px,4vw,64px) 0 22px}
+  .ribbon h2 {font-size:1.36rem;font-weight:620;letter-spacing:-.025em}
+  .ribbon::after {content:"";flex:1;height:1px;background:var(--line)}
+  #count {color:var(--mint)}
+  #frames {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,2.8vw,48px) clamp(16px,2vw,32px)}
+  .thumb {display:flex;flex-direction:column;gap:7px;cursor:zoom-in}
+  .thumb img {border:1px solid var(--line);margin-bottom:.38rem}
+  .thumb:is(:hover,:focus-visible) img {border-color:var(--mint)}
+  .thumb[aria-current="true"] img {border-color:var(--mint);box-shadow:0 0 0 1px var(--mint)}
+  .thumb .eyebrow {color:var(--muted);font-size:.72rem;letter-spacing:.085em}
+  .thumb[aria-current="true"] .eyebrow {color:var(--mint)}
+  .thumb strong {font-size:1.2rem;font-weight:620;line-height:1.18;letter-spacing:-.025em}
+  .thumb small {font-size:.92rem;line-height:1.5;color:var(--muted);max-width:50ch}
+  .footer {margin-top:clamp(42px,5vw,80px);padding:18px 0 30px;gap:1rem;border-top:1px solid var(--line);
+           font-size:.9rem;line-height:1.5;color:var(--muted)}
+  .footer a {display:flex;align-items:center;color:var(--mint);gap:.55rem;margin-left:auto;min-height:44px;flex:none}
+  dialog {padding:0;margin:auto;width:min(1710px,97vw);height:95vh;height:95dvh;max-width:none;max-height:none;
+          color:var(--paper);background:#0a141a;border:1px solid #475d68}
+  dialog[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+  dialog::backdrop {background:#02070bea}
+  .modal-bar,.modal-foot {display:flex;align-items:center;gap:1rem;padding:12px 18px;background:var(--ink)}
+  .modal-bar {border-bottom:1px solid var(--line)}
+  .modal-bar h2 {flex:1;font-size:1.17rem;line-height:1.15;font-weight:600;letter-spacing:-.02em}
+  .modal-bar .counter {color:var(--mint);font-size:.9rem}
+  #viewport {overflow:auto;display:flex;min-width:0;overscroll-behavior:contain}
+  #viewport:focus-visible {outline-offset:-3px}
+  #viewport img {margin:auto;display:block;flex:none;max-height:100%;max-width:100%;cursor:zoom-in}
+  #viewport.actual img {max-height:none;max-width:none;cursor:zoom-out}
+  .modal-foot {border-top:1px solid var(--line)}
+  #detail {line-height:1.5;font-size:1rem;flex:1}
+  .hint {color:var(--muted);font-size:.82rem;white-space:nowrap}
+  kbd {font:inherit;font-family:var(--mono);color:var(--paper)}
+  @media(max-width:1060px) {
+    .copy {padding:21px}
+    #filters button {padding-inline:11px}
+    .hint {display:none}
+    #frames {grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:880px) {
+    #feature {grid-template-columns:1fr}
+    .copy {border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:12px 18px}
+    .caption {display:contents}
+    .label {grid-column:1/-1}
+    #feature-title {grid-column:1/-1}
+    #feature-text {margin:0;max-width:none;grid-column:1/-1}
+    .expand {margin:6px 0 0}
+    .rail {border-top:0;padding-top:6px}
+    .source .eyebrow {display:none}
+    #filters {gap:3px}
+  }
+  @media(max-width:650px) {
+    .masthead {min-height:67px;gap:.65rem}
+    .brand {font-size:1.35rem;gap:.5rem}
+    .mark {width:25px;height:29px}
+    .section {display:none}
+    .directory {font-size:.82rem;gap:.35rem}
+    #filters button {padding:8px 9px;font-size:.86rem}
+    #filters button span {display:none}
+    #frames {grid-template-columns:1fr}
+    .copy {padding:17px;column-gap:12px}
+    .expand {font-size:.89rem;gap:.65rem;padding:10px 13px}
+    .counter {font-size:.86rem}
+    .rail {gap:.6rem}
+    .footer {align-items:flex-start;flex-direction:column;gap:0}
+    .footer a {margin:0}
+    dialog {width:100%;height:100vh;height:100dvh;border:0}
+    .modal-bar,.modal-foot {gap:.6rem;padding:10px 13px}
+    .modal-bar .counter {display:none}
+    .modal-foot {display:grid;grid-template-columns:1fr auto}
+    #detail {font-size:.9rem;grid-column:1/-1}
+    .modal-foot .controls {grid-column:2}
+    .tool {padding:0 .65rem}
+    .modal-bar h2 {font-size:1rem}
+  }
+  @media(max-width:425px) {
+    .rail .counter {display:none}
+    .expand {justify-content:center}
+    .tool {font-size:.82rem}
+  }
+  @media(max-height:520px) and (orientation:landscape) {
+    dialog {height:100dvh;width:100vw}
+    .modal-bar,.modal-foot {padding:4px 10px}
+    .modal-foot {display:flex}
+    #detail {line-height:1.25;font-size:.86rem}
+  }
+</style>
+</head>
+<body>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></symbol>
+  <symbol id="forward" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="enlarge" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-6 6M4 20l6-6"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+</svg>
+<div class="page" id="top">
+  <header class="masthead">
+    <h1 class="brand">
+      <svg aria-hidden="true" viewBox="0 0 31 34" class="mark"><path d="M0 8h7v26H0z"/><path fill="#ffc778" d="M10 0h7v26h-7z"/><path d="M20 8h7v26h-7z"/></svg>
+      Switchyard
+    </h1>
+    <span class="eyebrow section">Game &amp; Studio gallery</span>
+    <a href="#index" class="directory"><svg aria-hidden="true"><use href="#grid"/></svg>View grid</a>
+  </header>
+  <main>
+    <div id="filters" role="group" aria-label="Filter screenshots by category"></div>
+    <section id="feature" aria-label="Featured screenshot" hidden>
+      <a class="print" id="feature-open" href="Port-Sable.png" aria-haspopup="dialog">
+        <img id="feature-image" width="1440" height="900" alt="" fetchpriority="high">
+      </a>
+      <div class="copy">
+        <p class="label eyebrow" id="feature-kind"></p>
+        <div class="caption" aria-live="polite" aria-atomic="true">
+          <h2 id="feature-title"></h2>
+          <p id="feature-text"></p>
+          <button class="expand" type="button" id="open" aria-haspopup="dialog">Enlarge <svg aria-hidden="true"><use href="#enlarge"/></svg></button>
+        </div>
+        <div class="rail">
+          <span id="position" class="counter"></span>
+          <div class="controls">
+            <button type="button" class="square" data-step="-1" aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#back"/></svg></button>
+            <button type="button" class="square" data-step="1" aria-label="Next screenshot"><svg aria-hidden="true"><use href="#forward"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="source">
+      <p>Switchyard’s C++ renderer drew these frames offscreen. Gameplay captures use real game actions, and editor views use the Studio’s own drawing code.</p>
+      <span class="eyebrow">1440 × 900 &nbsp; / &nbsp; PNG</span>
+    </div>
+    <noscript><p>Open a title below to see its full-size image.</p></noscript>
+    <div class="ribbon" id="index"><h2 id="collection">All screenshots</h2><span id="count" class="eyebrow" aria-live="polite"></span></div>
+    <div id="frames" aria-labelledby="collection">
+      <a href="Port-Sable.png" data-kind="RTS"><strong>Port Sable</strong><small>Three ships patrol the coast while the waterfront assembly bay builds two more.</small></a>
+      <a href="Ice-Locks.png" data-kind="RTS"><strong>The Ice Locks</strong><small>Chain lightning arcs across the bridge. Hold the crossing for eight uninterrupted seconds.</small></a>
+      <a href="Crown-Ridge.png" data-kind="RTS"><strong>Crown Ridge</strong><small>A forward watchtower fires an EMP burst as the rival column enters range.</small></a>
+      <a href="Glass-Divide.png" data-kind="RTS"><strong>Glass Divide</strong><small>A hauler brings in amber ore to fund a three-unit production queue.</small></a>
+      <a href="Glass-Construction.png" data-kind="RTS"><strong>Placing a watchtower</strong><small>The translucent tower marks the building site. The outer ring shows how far it can fire.</small></a>
+      <a href="party.png" data-kind="Adventure"><strong>The Surveyor</strong><small>Ari and Miro meet the keeper at a crossroads and learn where to find the last sunstone.</small></a>
+      <a href="relics.png" data-kind="Adventure"><strong>The Red Cairns</strong><small>The party follows the desert road in search of three sunstones and the signal gate.</small></a>
+      <a href="lighthouse.png" data-kind="Puzzle"><strong>The Beacon Isles</strong><small>The keeper, a key and a sluice gate hold the clues to a peaceful lighthouse puzzle.</small></a>
+      <a href="tactics.png" data-kind="Tactics"><strong>White Silence</strong><small>Three scouts face a patrol in the snow. Moving and firing draw on the same pool of actions.</small></a>
+      <a href="settlement.png" data-kind="Settlement"><strong>The Orchard</strong><small>Riverside cottages house 24 residents. The new market adds trade income to the town budget.</small></a>
+      <a href="winter-town.png" data-kind="Settlement"><strong>Winter Quay</strong><small>Mills and markets support a snowy settlement with a charter for 40 residents.</small></a>
+      <a href="charter.png" data-kind="Settlement"><strong>Founders Bend</strong><small>The first town needs homes, food and parks for 24 people before the charter expires.</small></a>
+      <a href="create-game.png" data-kind="Studio"><strong>Starting a game</strong><small>Choose a starting point for a strategy game, adventure, settlement, tactical battle or mixed campaign.</small></a>
+      <a href="game-workspace.png" data-kind="Studio"><strong>The Meridian Passage</strong><small>The campaign workspace shows five chapters, the selected map and where victory or defeat leads.</small></a>
+      <a href="title-screen.png" data-kind="Studio"><strong>Campaign title screen</strong><small>The opening menu of The Meridian Passage looks out over the party’s first map.</small></a>
+      <a href="settlement-workspace.png" data-kind="Studio"><strong>A town in the campaign</strong><small>The second chapter swaps the party’s search for the task of growing a settlement.</small></a>
+      <a href="level-editor.png" data-kind="Studio"><strong>Editing The Surveyor</strong><small>The level editor shows the party, landmarks and encounters on the same map the player explores.</small></a>
+      <a href="story-editor.png" data-kind="Studio"><strong>Story rules</strong><small>The story editor puts conditions, variables and effects beside a preview of the map they control.</small></a>
+      <a href="model-library.png" data-kind="Library"><strong>Longbow walkers</strong><small>Compare walker models and choose how a mortar unit moves, holds position and picks targets.</small></a>
+      <a href="aircraft-library.png" data-kind="Library"><strong>Skylark aircraft</strong><small>The aircraft catalog pairs a hull preview with the Skylark’s frost weapon and air movement.</small></a>
+      <a href="structure-library.png" data-kind="Library"><strong>Headquarters</strong><small>Compare building silhouettes and inspect a command structure in faction colors.</small></a>
+      <a href="terrain-library.png" data-kind="Library"><strong>Wildflower meadow</strong><small>The terrain library previews a grass tile alongside its neighbors to check the seams.</small></a>
+    </div>
+  </main>
+  <footer class="footer">
+    <p>In the viewer, use <kbd>←</kbd> and <kbd>→</kbd> to browse, <kbd>Home</kbd> or <kbd>End</kbd> to jump, and <kbd>Esc</kbd> to close.</p>
+    <a href="#top">Back to filters ↑</a>
+  </footer>
+</div>
+<dialog id="viewer" aria-labelledby="dialog-title" aria-describedby="detail">
+  <div class="modal-bar">
+    <span class="counter" id="dialog-position"></span>
+    <h2 id="dialog-title" aria-live="polite"></h2>
+    <div class="tools">
+      <button class="tool" type="button" id="scale" aria-controls="viewport" aria-pressed="false">100%</button>
+      <button class="square" type="button" id="close" aria-label="Close viewer" autofocus>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="viewport" tabindex="0" role="region" aria-label="Image area. At actual size, use arrow keys to pan."><img id="full" alt=""></div>
+  <div class="modal-foot">
+    <p id="detail"></p>
+    <a id="original" class="tool" href="Port-Sable.png" target="_blank" rel="noopener">Open PNG ↗</a>
+    <span class="hint"><kbd>Esc</kbd> closes</span>
+    <div class="controls">
+      <button class="square" type="button" data-step="-1" aria-label="Previous screenshot" aria-keyshortcuts="ArrowLeft"><svg aria-hidden="true"><use href="#back"/></svg></button>
+      <button class="square" type="button" data-step="1" aria-label="Next screenshot" aria-keyshortcuts="ArrowRight"><svg aria-hidden="true"><use href="#forward"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const viewer = $('viewer');
+  const cards = Array.from(document.querySelectorAll('#frames a'));
+  const steps = document.querySelectorAll('[data-step]');
+  const categories = new Map([
+    ['All', 'All screenshots'], ['RTS', 'Real-time strategy'], ['Adventure', 'Party adventure'],
+    ['Puzzle', 'Puzzle'], ['Tactics', 'Turn-based tactics'], ['Settlement', 'Settlement'],
+    ['Studio', 'Game Studio'], ['Library', 'Art library']
+  ]);
+  const pad = n => String(n).padStart(2,'0');
+  let active = cards;
+  let current = 0;
+  let lastFocus;
+  function zoom(native) {
+    $('viewport').classList.toggle('actual',native);
+    $('scale').textContent = native ? 'Fit' : '100%';
+    $('scale').setAttribute('aria-pressed',String(native));
+    $('scale').setAttribute('aria-label',native ? 'Fit image in viewer' : 'Show image at actual size');
+    $('viewport').scrollTop = 0;
+    $('viewport').scrollLeft = 0;
+  }
+  function select(index) {
+    current = (index + active.length) % active.length;
+    const card = active[current];
+    const src = card.getAttribute('href');
+    const title = card.querySelector('strong').textContent;
+    const text = card.querySelector('small').textContent;
+    const count = pad(current+1) + ' / ' + pad(active.length);
+    for (const item of cards) item.setAttribute('aria-current',String(item === card));
+    $('feature-kind').textContent = categories.get(card.dataset.kind);
+    $('feature-title').textContent = $('dialog-title').textContent = title;
+    $('feature-text').textContent = $('detail').textContent = text;
+    $('position').textContent = $('dialog-position').textContent = count;
+    $('original').href = $('feature-open').href = src;
+    $('feature-open').setAttribute('aria-label','Enlarge ' + title);
+    $('feature-image').alt = $('full').alt = title;
+    $('feature-image').src = $('full').src = src;
+    for (const button of steps) button.disabled = active.length === 1;
+    zoom(false);
+  }
+  function filter(kind) {
+    active = cards.filter(card => kind === 'All' || card.dataset.kind === kind);
+    for (const card of cards) card.hidden = !active.includes(card);
+    for (const button of $('filters').children) button.setAttribute('aria-pressed',String(button.dataset.kind === kind));
+    $('collection').textContent = categories.get(kind);
+    $('count').textContent = active.length + (active.length === 1 ? ' frame' : ' frames');
+    select(0);
+  }
+  function expand(event,index) {
+    if (event.metaKey || event.altKey || event.shiftKey || event.ctrlKey) return;
+    event.preventDefault();
+    lastFocus = event.currentTarget;
+    select(index);
+    viewer.showModal();
+    document.body.classList.add('modal');
+    $('close').focus({preventScroll:true});
+  }
+  if (typeof viewer.showModal !== 'function') return;
+  for (const [kind,label] of categories) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = kind;
+    button.dataset.kind = kind;
+    button.setAttribute('aria-label',label);
+    button.setAttribute('aria-controls','feature frames');
+    const total = document.createElement('span');
+    total.textContent = String(cards.filter(c => kind === 'All' || c.dataset.kind === kind).length);
+    button.append(total);
+    button.addEventListener('click',() => filter(kind));
+    $('filters').append(button);
+  }
+  cards.forEach((card,i) => {
+    const image = document.createElement('img');
+    image.alt = '';
+    image.width = 1440;
+    image.height = 900;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.src = card.getAttribute('href');
+    const category = document.createElement('span');
+    category.className = 'eyebrow';
+    category.textContent = pad(i+1) + '  /  ' + categories.get(card.dataset.kind);
+    card.className = 'thumb';
+    card.prepend(image,category);
+    card.setAttribute('aria-haspopup','dialog');
+    card.addEventListener('click',event => expand(event,active.indexOf(card)));
+  });
+  for (const id of ['open','feature-open']) $(id).addEventListener('click',event => expand(event,current));
+  for (const button of steps) button.addEventListener('click',() => select(current + Number(button.dataset.step)));
+  $('close').addEventListener('click',() => viewer.close());
+  viewer.addEventListener('close',() => {
+    document.body.classList.remove('modal');
+    lastFocus?.focus({preventScroll:true});
+  });
+  viewer.addEventListener('click',event => {
+    if (event.target === viewer || event.target === $('viewport')) viewer.close();
+  });
+  for (const id of ['full','scale']) $(id).addEventListener('click',() => zoom(!$('viewport').classList.contains('actual')));
+  function navigate(event) {
+    if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
+    if (event.target === $('viewport') && $('viewport').classList.contains('actual')) return;
+    if (event.key === 'ArrowLeft') select(current-1);
+    else if (event.key === 'ArrowRight') select(current+1);
+    else if (event.key === 'Home') select(0);
+    else if (event.key === 'End') select(active.length-1);
+    else return;
+    event.preventDefault();
+  }
+  viewer.addEventListener('keydown',navigate);
+  $('feature').addEventListener('keydown',navigate);
+  filter('All');
+  $('feature').hidden = false;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+level chapter1
+build 1 16 16
+build 1 17 16
+build 2 18 16
+next
+next
+next
+next
+next
+next
+finish
+level chapter2
+build 1 16 16
+build 1 17 16
+build 2 18 16
+build 1 16 17
+build 2 18 17
+build 4 16 18
+next
+next
+next
+next
+next
+next
+next
+next
+finish
+level chapter3
+build 1 16 16
+build 1 17 16
+build 2 18 16
+build 1 16 17
+build 2 18 17
+build 4 16 18
+build 1 17 18
+build 2 18 18
+build 4 17 19
+next
+next
+next
+next
+next
+next
+next
+next
+next
+next
+finish

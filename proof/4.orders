@@ -1,0 +1,59 @@
+level chapter1
+use 16 17
+use 17 12
+use 23 20
+use 34 17
+use 38 18
+finish
+level chapter2
+build 1 16 16
+build 1 17 16
+build 2 18 16
+build 1 16 17
+build 2 18 17
+build 4 16 18
+next
+next
+next
+next
+next
+next
+next
+next
+finish
+level chapter3
+next
+use 18 18
+use 18 18
+use 15 20
+use 18 20
+use 18 20
+use 18 20
+use 14 16
+use 18 16
+use 18 16
+use 18 16
+finish
+level chapter4
+SWITCHYARD-SKIRMISH-TEST 1 until 4800
+harvest 0 8 19 17
+finish
+level chapter5
+SWITCHYARD-SKIRMISH-TEST 1 until 4800
+harvest 0 8 19 17
+build 0 3 14 27
+train 0 5 5
+train 0 5 9
+train 0 5 9
+train 0 5 9
+move 0 12 20 2
+harvest 96 33 20 16
+train 100 5 9
+train 255 5 9
+train 385 5 9
+train 523 5 9
+train 660 5 9
+move 820 0 77 43
+move 1270 0 75 22
+attack 1384 0 16
+finish

@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.gif binary
+*.sylook text eol=lf
+*.syd text eol=lf
+*.orders text eol=lf
+*.ps1 text eol=crlf

@@ -1,0 +1,18 @@
+level chapter1
+use 8 8
+use 16 8
+finish
+level chapter2
+build 1 11 9
+build 2 12 9
+next
+next
+finish
+level chapter3
+use 12 8
+use 12 8
+finish
+level chapter4
+SWITCHYARD-SKIRMISH-TEST 1 until 300
+harvest 0 4 9 12
+finish

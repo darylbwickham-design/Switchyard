@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.25)
+set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT Embedded CACHE STRING "MSVC debug information format")
+project(SwitchyardPluginExamples LANGUAGES CXX)
+
+add_library(yard_report MODULE examples/yard_report.cpp)
+target_compile_features(yard_report PRIVATE cxx_std_20)
+target_compile_definitions(yard_report PRIVATE SY_BUILD_PLUGIN)
+target_include_directories(yard_report PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+set_target_properties(yard_report PROPERTIES PREFIX "")
+
+add_library(interval_rule MODULE examples/interval_rule.cpp)
+target_compile_features(interval_rule PRIVATE cxx_std_20)
+target_compile_definitions(interval_rule PRIVATE SY_BUILD_PLUGIN)
+target_include_directories(interval_rule PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+set_target_properties(interval_rule PROPERTIES PREFIX "")
+
+add_library(forge_templates MODULE examples/forge_templates.cpp)
+target_compile_features(forge_templates PRIVATE cxx_std_20)
+target_compile_definitions(forge_templates PRIVATE SY_BUILD_PLUGIN)
+target_include_directories(forge_templates PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+set_target_properties(forge_templates PROPERTIES PREFIX "")

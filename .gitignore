@@ -1,0 +1,27 @@
+/build/
+/out/
+/.vs/
+CMakeUserPresets.json
+CMakeFiles/
+CMakeCache.txt
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.dll
+*.lib
+*.syquick
+*.syprogress
+Thumbs.db
+.DS_Store
+*.user
+*.log
+.env
+.env.*
+
+# Superseded internal design drafts retained locally
+/Build-log.md
+/Designer.md
+/Platform.md
+/Map-designer-audit.md
+/Scope-audit.md

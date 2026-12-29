@@ -1,0 +1,47 @@
+SWITCHYARD-SKIRMISH-TEST 1
+until 8000
+train 0 3 4
+harvest 0 7 19 23
+move 0 0 17 24
+train 20 3 3
+train 80 3 3
+harvest 80 9 19 23
+train 160 3 3
+move 240 0 17 24
+train 340 3 3
+train 460 3 3
+move 480 0 17 24
+move 720 0 17 24
+train 740 3 3
+train 900 3 3
+move 960 0 17 24
+train 1120 3 3
+move 1200 0 17 24
+train 1280 3 3
+move 1440 0 17 24
+train 1460 3 3
+train 1640 3 3
+move 1680 0 17 24
+train 1880 3 3
+move 1920 0 17 24
+train 2020 3 3
+move 2160 0 17 24
+train 2320 3 3
+move 2400 0 17 24
+train 2460 3 3
+move 2640 0 17 24
+train 2680 3 3
+train 2860 3 3
+move 2880 0 17 24
+train 3060 3 3
+move 3120 0 17 24
+train 3220 3 3
+move 3360 0 17 24
+train 3480 3 3
+move 3600 0 17 24
+train 3640 3 3
+move 3840 0 17 24
+move 4080 0 57 25
+move 4320 0 57 25
+move 4560 0 57 25
+move 4800 0 57 25

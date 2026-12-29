@@ -1,0 +1,13 @@
+SWITCHYARD-SKIRMISH-TEST 1
+until 6000
+harvest 0 9 17 29
+build 0 3 16 29
+build 0 4 17 21
+train 200 7 8
+train 200 16 8
+train 400 7 8
+train 400 16 8
+train 600 7 8
+train 600 16 8
+train 800 7 8
+train 800 16 8
